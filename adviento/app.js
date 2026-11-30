@@ -475,10 +475,17 @@ async function arrancar() {
     await abrirCandado();
   } catch (e) {
     console.error(e);
-    mostrarError("No se ha encontrado el contenido. ¿Has ejecutado privado/cifrar.py y subido la carpeta datos/?");
+    mostrarError("No se ha podido cargar el calendario. Comprueba tu conexión y vuelve a abrirlo 🙏");
     return;
   }
   crearGrid();
 }
+// Si la web llevaba un rato en segundo plano, recarga para coger la fecha de hoy y los cambios nuevos
+const CARGADA_EN = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - CARGADA_EN > 30 * 60 * 1000) {
+    location.reload();
+  }
+});
 
 arrancar();
